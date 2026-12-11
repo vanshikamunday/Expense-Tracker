@@ -634,3 +634,6 @@ if (isset($_SESSION['balance'])) {
 
 
 <?php include __DIR__ . '/include/footer.php'; ?>
+
+
+<!-- // Learning Git - My first change -->
