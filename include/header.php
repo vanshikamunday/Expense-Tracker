@@ -4,10 +4,15 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExpensePro</title>
-<link rel="stylesheet" href="/expense-tracker/assets/css/style.css">
-<script src="/expense-tracker/assets/js/script.js" defer></script>
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ExpensePro</title>
+
+<link rel="icon" href="assets/Premium Purple Expense Tracker Icon.png" type="image/x-icon">
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script src="assets/js/script.js" defer></script>
 </head>
 
 <body>
