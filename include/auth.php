@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /expense-tracker/login.php");
+    header("Location: /login.php");
     exit;
 }
 ?>

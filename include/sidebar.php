@@ -54,7 +54,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             <span>Settings</span>
         </a>
 
-        <form action="/expense-tracker/logout.php" method="POST">
+        <form action="/logout.php" method="POST">
     <input
         type="hidden"
         name="csrf_token"
