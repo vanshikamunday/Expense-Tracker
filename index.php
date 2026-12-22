@@ -20,18 +20,29 @@ if (isset($_SESSION['user_id'])) {
     exit;
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ExpensePro - Smart Expense Tracker</title>
+    <title>Free Online Expense Tracker - ExpensePro | Budget Manager</title>
+
+    <meta name="description" content="ExpensePro is a free online expense tracker to manage daily income, expenses, monthly budgets and savings. Track your spending and manage money easily.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://expensepro.infinityfree.io/">
+
+    <meta property="og:title" content="ExpensePro - Free Online Expense Tracker">
+    <meta property="og:description" content="Track income, expenses and budgets easily with ExpensePro.">
+    <meta property="og:url" content="https://expensepro.infinityfree.io/">
+    <meta property="og:type" content="website">
+
     <link rel="stylesheet" href="assets/css/homepage.css">
-    <meta name="description" content="Manage your income, expenses, budgets and financial goals with ExpensePro. Take control of your money.">
 
-    <link rel="icon" href="assets\Premium Purple Expense Tracker Icon.png" type="image/x-icon">
-
+    <link rel="icon" href="assets/Premium Purple Expense Tracker Icon.png" type="image/png">
 
 </head>
 
@@ -59,23 +70,33 @@ if (isset($_SESSION['user_id'])) {
 </nav>
 
 
+
 <!-- Hero Section -->
 <section class="hero" id="home">
     <div class="hero-content">
-        <h1>Take Control of Your Money with <span>ExpensePro</span></h1>
+
+        <h1>
+            Free Online Expense Tracker –
+            Manage Your Money with <span>ExpensePro</span>
+        </h1>
 
         <p>
-            Manage your daily expenses, track your income, set budgets
-            and understand your spending habits — all in one place.
-            Make smarter financial decisions with ExpensePro.
+            ExpensePro is a smart personal expense tracker that helps
+            you track daily expenses, manage income, monitor monthly
+            budgets and understand your spending habits.
+            Take control of your finances and make smarter financial
+            decisions with our easy-to-use budget management tool.
         </p>
 
         <a href="register.php" class="primary-btn">Get Started</a>
         <a href="#features" class="secondary-btn">Explore Features</a>
+
     </div>
 
     <div class="hero-image">
-        <img src="assets/Premium%20Purple%20Expense%20Tracker%20Icon.png" alt="ExpensePro">
+        <img
+            src="assets/Premium%20Purple%20Expense%20Tracker%20Icon.png"
+            alt="ExpensePro free online expense tracker and budget manager">
     </div>
 </section>
 
