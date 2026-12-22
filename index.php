@@ -64,6 +64,7 @@ if (isset($_SESSION['user_id'])) {
         <a href="#home">Home</a>
         <a href="#features">Features</a>
         <a href="#about">About</a>
+        <a href="feedback.php">Feedback</a>
         <a href="login.php">Login</a>
         <a href="register.php" class="signup-btn">Sign Up</a>
     </div>

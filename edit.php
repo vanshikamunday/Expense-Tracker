@@ -25,13 +25,14 @@ if (!$id || $id <= 0) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // CSRF verification
-    if (
-        !isset($_POST['csrf_token']) ||
-        !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])
-    ) {
-        http_response_code(403);
-        die("Invalid CSRF Token!");
-    }
+   if (
+    !isset($_POST['csrf_token'], $_SESSION['csrf_token']) ||
+    !is_string($_POST['csrf_token']) ||
+    !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])
+) {
+    http_response_code(403);
+    exit("Invalid CSRF Token!");
+}
 
     $type = $_POST['type'] ?? '';
     $amount = $_POST['amount'] ?? '';
@@ -126,10 +127,10 @@ if (!$transaction) {
 
         <?php if (isset($_SESSION['error'])): ?>
             <div class="error-message">
-                <?php
-              htmlspecialchars($_SESSION['error'], ENT_QUOTES, 'UTF-8');
-                unset($_SESSION['error']);
-                ?>
+               <?php
+echo htmlspecialchars($_SESSION['error'], ENT_QUOTES, 'UTF-8');
+unset($_SESSION['error']);
+?>
             </div>
         <?php endif; ?>
 
@@ -163,7 +164,7 @@ if (!$transaction) {
                 step="0.01"
                 min="0.01"
                 required
-                value="<?php echo htmlspecialchars($transaction['amount']); ?>">
+                value="<?= htmlspecialchars((string)$transaction['amount'], ENT_QUOTES, 'UTF-8') ?>">
 
             <label for="description">Description</label>
 
@@ -172,7 +173,7 @@ if (!$transaction) {
                 id="description"
                 maxlength="255"
                 required
-                value="<?php echo htmlspecialchars($transaction['description'] ?? ''); ?>">
+                value="<?= htmlspecialchars($transaction['description'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
 
             <button type="submit">Save Changes</button>
 

@@ -17,12 +17,14 @@ if (empty($_SESSION['csrf_token'])) {
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
     // CSRF Protection
-    if (
-        !isset($_POST['csrf_token']) ||
-        !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])
-    ) {
-        die("Invalid CSRF Token!");
-    }
+   if (
+    !isset($_POST['csrf_token'], $_SESSION['csrf_token']) ||
+    !is_string($_POST['csrf_token']) ||
+    !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])
+) {
+    http_response_code(403);
+    exit("Invalid CSRF Token!");
+}
 
     unset($_SESSION['error']);
 
@@ -604,7 +606,7 @@ if (isset($_SESSION['balance'])) {
 <form action="" method="POST" class="transaction-form" novalidate>
 
     <input type="hidden" name="csrf_token"
-        value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+        value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
 
     <label for="transaction_type">Transaction Type</label>
     <select name="transaction_type" id="transaction_type" required>

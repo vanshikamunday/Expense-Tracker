@@ -13,7 +13,10 @@ $search = trim($_GET['search'] ?? '');
 $type = $_GET['type'] ?? '';
 $fromDate = $_GET['from_date'] ?? '';
 $toDate = $_GET['to_date'] ?? '';
-
+if (strlen($search) > 100) {
+    http_response_code(400);
+    exit("Search text is too long.");
+}
 // 4. Date validation
 function isValidDate($date) {
     if ($date === '') {
@@ -107,7 +110,9 @@ if (!$result) {
 
 // 7. CSV Download Headers
 header('Content-Type: text/csv; charset=utf-8');
-header('Content-Disposition: attachment; filename=expensepro_transactions.csv');
+header('Content-Disposition: attachment; filename="expensepro_transactions.csv"');
+header('Cache-Control: no-store, no-cache, must-revalidate');
+header('Pragma: no-cache');
 
 $output = fopen('php://output', 'w');
 
@@ -133,13 +138,13 @@ fputcsv($output, [
 function safeCsvValue($value) {
     $value = (string)$value;
 
-    if (preg_match('/^[\s]*[=+\-@]/', $value)) {
+    // Remove leading control characters and spaces for checking
+    if (preg_match('/^[\x00-\x20]*[=+\-@]/', $value)) {
         return "'" . $value;
     }
 
     return $value;
 }
-
 // 9. Export user transactions
 while ($row = mysqli_fetch_assoc($result)) {
     fputcsv($output, [

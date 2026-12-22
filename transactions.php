@@ -208,7 +208,7 @@ $result = mysqli_stmt_get_result($stmt);
             <input type="text"
                 name="search"
                 placeholder="Search by description..."
-                value="<?php echo htmlspecialchars($search); ?>">
+              value="<?php echo htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>">
 
             <select name="type">
                 <option value="">All Transactions</option>
@@ -229,7 +229,7 @@ $result = mysqli_stmt_get_result($stmt);
             <button type="submit">Search</button>
             <a href="transactions.php" class="clear-btn">Clear</a>
 
-<a href="export.php?search=<?= urlencode($_GET['search'] ?? '') ?>&type=<?= urlencode($_GET['type'] ?? '') ?>&from_date=<?= urlencode($_GET['from_date'] ?? '') ?>&to_date=<?= urlencode($_GET['to_date'] ?? '') ?>"
+<a href="export.php?search=<?= urlencode($search) ?>&type=<?= urlencode($type) ?>&start_date=<?= urlencode($startDate) ?>&end_date=<?= urlencode($endDate) ?>"
    class="export-btn">
     Download CSV
 </a>
@@ -258,7 +258,9 @@ $result = mysqli_stmt_get_result($stmt);
 
                         <td>₹<?php echo number_format((float)$row['amount'], 2); ?></td>
 
-                        <td><?php echo htmlspecialchars($row['description']); ?></td>
+                      <td>
+    <?php echo htmlspecialchars($row['description'] ?? '', ENT_QUOTES, 'UTF-8'); ?>
+</td>
 
                         <td><?php echo htmlspecialchars($row['created_at']); ?></td>
 
