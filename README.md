@@ -51,3 +51,9 @@ ExpensePro is a PHP and MySQL-based web application designed to manage personal 
 **Vanshika Munday**
 
 GitHub: [@vanshikamunday](https://github.com/vanshikamunday)
+
+## 📝 Project Article
+
+Read about ExpensePro on DEV Community:
+
+[ExpensePro – A Free Online Expense Tracker](https://dev.to/vanshikamunday/expensepro-a-free-online-expense-tracker-built-with-php-and-mysql-g27)
